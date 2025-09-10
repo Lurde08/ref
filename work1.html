@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HairCut - Barber Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            background: #fff;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* NAVBAR */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            background: rgba(0, 0, 0, 0.75);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: background 0.3s ease;
+        }
+
+        header .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #f8c102;
+        }
+
+        header nav ul {
+            display: flex;
+            gap: 20px;
+        }
+
+        header nav ul li a {
+            color: #fff;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        header nav ul li a:hover {
+            color: #f8c102;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            background: url("https://images.unsplash.com/photo-1595152772835-219674b2a8a6") no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .hero a {
+            background: #f8c102;
+            color: #000;
+            padding: 12px 25px;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .hero a:hover {
+            background: #000;
+            color: #f8c102;
+            transform: scale(1.05);
+        }
+
+        /* SERVICES */
+        .services {
+            padding: 80px 50px;
+            text-align: center;
+            background: #f9f9f9;
+        }
+
+        .services h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #111;
+        }
+
+        .services .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .service:hover {
+            transform: translateY(-10px);
+        }
+
+        .service i {
+            font-size: 2rem;
+            color: #f8c102;
+            margin-bottom: 20px;
+        }
+
+        /* ABOUT */
+        .about {
+            padding: 80px 50px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about img {
+            flex: 1 1 380px;
+            border-radius: 12px;
+            max-width: 100%;
+            height: auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .about img:hover {
+            transform: scale(1.03);
+        }
+
+        .about .text {
+            flex: 1 1 400px;
+        }
+
+        .about h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #111;
+        }
+
+        .about p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        /* GALLERY */
+        .gallery {
+            padding: 80px 50px;
+            background: #f9f9f9;
+            text-align: center;
+        }
+
+        .gallery h2 {
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+        }
+
+        .gallery .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            border-radius: 10px 10px 0 0;
+            max-height: 200px;
+            object-fit: cover;
+        }
+
+        .gallery-item p {
+            padding: 12px;
+            font-size: 0.95rem;
+            color: #444;
+        }
+
+        /* CONTACT */
+        .contact {
+            padding: 80px 50px;
+            background: #111;
+            color: #fff;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .contact form {
+            max-width: 600px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact input,
+        .contact textarea {
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .contact button {
+            background: #f8c102;
+            color: #000;
+            padding: 12px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact button:hover {
+            background: #fff;
+            color: #111;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer .socials {
+            margin-bottom: 15px;
+        }
+
+        footer .socials a {
+            color: #f8c102;
+            margin: 0 12px;
+            font-size: 1.4rem;
+            transition: 0.3s;
+        }
+
+        footer .socials a:hover {
+            color: #fff;
+            transform: scale(1.2);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .about {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .services h2,
+            .gallery h2,
+            .contact h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="logo">HairCut</div>
+        <nav>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div>
+            <h1>Style That Fits Your Life</h1>
+            <p>Professional haircuts, beard trims & grooming services</p>
+            <a href="#services">Explore Services</a>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <h2>Our Services</h2>
+        <div class="grid">
+            <div class="service">
+                <i class="fas fa-cut"></i>
+                <h3>Haircut</h3>
+                <p>Modern styles and classic cuts tailored just for you.</p>
+            </div>
+            <div class="service">
+                <i class="fas fa-pump-soap"></i>
+                <h3>Beard Trim</h3>
+                <p>Sharp and clean beard trims that match your look.</p>
+            </div>
+            <div class="service">
+                <i class="fas fa-spa"></i>
+                <h3>Grooming</h3>
+                <p>Relax and refresh with our grooming treatments.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <img src="images/barber-working.jpg" alt="Barber working">
+        <div class="text">
+            <h2>About Us</h2>
+            <p>We are a team of passionate and experienced barbers dedicated to delivering the perfect cut and style.
+            </p>
+            <p>With years of practice, we blend classic techniques with modern trends to ensure every client looks sharp
+                and confident.</p>
+            <p>Our shop is not just a place to cut hair—it’s a space where people relax, connect, and leave feeling
+                renewed.</p>
+            <p>Whether it’s a haircut, beard trim, or full grooming service, we tailor each experience to meet your
+                needs.</p>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery">
+        <h2>Our Gallery</h2>
+        <div class="grid">
+            <div class="gallery-item">
+                <img src="images/barber- gallery.jpeg" alt="Gallery 1">
+                <p>Fresh fade haircut styled with precision.</p>
+            </div>
+            <div class="gallery-item">
+                <img src="images/checking-symmetry-hairdresser-checking-symmetry-haircut-his-client-barbershop_425904-16298.jpg" alt="Gallery 2">
+                <p>Barber checking symmetry for a clean finish.</p>
+            </div>
+            <div class="gallery-item">
+                <img src="images/barber-gallery2.jpeg" alt="Gallery 3">
+                <p>Classic gentleman’s haircut with modern touch.</p>
+            </div>
+            <div class="gallery-item">
+                <img src="images/luxury-barbershop-barber-doing-haircuts_943281-45593.jpg" alt="Gallery 4">
+                <p>Luxury barbershop vibes for a premium experience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="5" placeholder="Your Message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="socials">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+        </div>
+        <p>&copy; 2025 HairCut. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
